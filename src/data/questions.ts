@@ -1874,7 +1874,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 2,
     explanation:
-      'A PostToolUse hook intercepts tool results after execution but before the model processes them — exactly the right place for deterministic data normalization. All three date formats become one consistent format transparently, without requiring prompt changes or wrapper complexity. System prompt instructions (A) are probabilistic and won\'t reliably fix parsing of structured data. Few-shot examples (C) teach the model to handle variation rather than eliminating the variation itself. Wrapper functions (D) would work but require modifying every tool call site individually; a single hook is more maintainable.',
+      'A PostToolUse hook intercepts tool results after execution but before the model processes them — exactly the right place for deterministic data normalization. All three date formats become one consistent format transparently, without requiring prompt changes or wrapper complexity. System prompt instructions (A) are probabilistic and won\'t reliably fix parsing of structured data. Few-shot examples (B) teach the model to handle variation rather than eliminating the variation itself. Wrapper functions (D) would work but require modifying every tool call site individually; a single hook is more maintainable.',
     refs: [
       { label: 'Agent SDK hooks', url: 'https://platform.claude.com/docs/en/agent-sdk/hooks' },
     ],
@@ -1906,7 +1906,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 3,
     explanation:
-      'fork_session creates independent branches from an existing session\'s state — both branches share the analysis baseline but diverge independently from that point. Changes in branch A don\'t affect branch B. This is precisely the "explore two approaches from a common baseline" use case. --resume (A) would continue the single prior session, not create branches. Starting new sessions (C) requires expensive re-analysis. /compact reduces context but doesn\'t create forks.',
+      'fork_session creates independent branches from an existing session\'s state — both branches share the analysis baseline but diverge independently from that point. Changes in branch A don\'t affect branch B. This is precisely the "explore two approaches from a common baseline" use case. --resume (A) would continue the single prior session, not create branches. Starting new sessions (B) requires expensive re-analysis. /compact (C) reduces context but doesn\'t create forks.',
     refs: [
       { label: 'Session management', url: 'https://docs.anthropic.com/en/docs/claude-code/session-management' },
     ],
@@ -1986,7 +1986,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 3,
     explanation:
-      'When Edit fails due to non-unique text matches, the correct fallback is Read + Write: load the full file with Read, apply the targeted modification programmatically, and save the result with Write. This provides reliable modification even when no unique anchor text exists. Option D (larger context) would work if unique context exists, but when the same pattern repeats 47 times throughout an auto-generated file, finding a unique anchor may be impossible. Bash sed (C) works but is fragile and bypasses the purpose-built tools. Grep + Edit offset (A) doesn\'t exist — Edit doesn\'t accept line-number offsets.',
+      'When Edit fails due to non-unique text matches, the correct fallback is Read + Write: load the full file with Read, apply the targeted modification programmatically, and save the result with Write. This provides reliable modification even when no unique anchor text exists. Option C (larger context) would work if unique context exists, but when the same pattern repeats 47 times throughout an auto-generated file, finding a unique anchor may be impossible. Bash sed (B) works but is fragile and bypasses the purpose-built tools. Grep + Edit offset (A) doesn\'t exist — Edit doesn\'t accept line-number offsets.',
     refs: [
       { label: 'Built-in tools reference', url: 'https://docs.anthropic.com/en/docs/claude-code/built-in-tools' },
     ],
@@ -2098,7 +2098,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 2,
     explanation:
-      'Forced tool selection (tool_choice: {"type": "tool", "name": "extract_metadata"}) guarantees that the specific named tool is called, not just any tool. By using this on the first API call, you ensure metadata extraction runs before the model has the option to call enrichment tools. Subsequent turns can then use tool_choice: "auto" or "any" for the enrichment steps. System prompt instructions (A) are probabilistic. tool_choice: "any" (C) guarantees a tool call but doesn\'t specify which one. Tool array ordering (D) has no effect on tool selection.',
+      'Forced tool selection (tool_choice: {"type": "tool", "name": "extract_metadata"}) guarantees that the specific named tool is called, not just any tool. By using this on the first API call, you ensure metadata extraction runs before the model has the option to call enrichment tools. Subsequent turns can then use tool_choice: "auto" or "any" for the enrichment steps. System prompt instructions (A) are probabilistic. tool_choice: "any" (B) guarantees a tool call but doesn\'t specify which one. Tool array ordering (D) has no effect on tool selection.',
     refs: [
       { label: 'Tool use — tool_choice', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
     ],
@@ -2114,7 +2114,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 3,
     explanation:
-      'Required fields create pressure on the model to produce a value even when none exists in the source document — leading to hallucinated data. Making penalty_amount optional (nullable) allows the model to return null when no penalty clause is present, which correctly signals absence rather than fabricating a value. Setting a default of "N/A" (A) is a string, not a sentinel for absence, and may be confused with actual contract text. A free-text notes field (C) loses structure. Defaulting to 0 (D) fabricates a value that may be mistaken for a real contract amount.',
+      'Required fields create pressure on the model to produce a value even when none exists in the source document — leading to hallucinated data. Making penalty_amount optional (nullable) allows the model to return null when no penalty clause is present, which correctly signals absence rather than fabricating a value. Setting a default of "N/A" (A) is a string, not a sentinel for absence, and may be confused with actual contract text. A free-text notes field (B) loses structure. Defaulting to 0 (C) fabricates a value that may be mistaken for a real contract amount.',
     refs: [
       { label: 'Structured output with tool use', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
     ],
@@ -2130,7 +2130,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 0,
     explanation:
-      'Semantic validation errors (inconsistent values) require retry-with-error-feedback: include the original document, the failed extraction, and a precise description of the error. The model can then re-examine the source document to determine whether stated_total or line_items is wrong. Option A is wrong — schema validity doesn\'t imply semantic correctness. Option C silently picks an answer without checking which value is correct in the source. Option D retries the same context without feedback, which rarely fixes semantic errors.',
+      'Semantic validation errors (inconsistent values) require retry-with-error-feedback: include the original document, the failed extraction, and a precise description of the error. The model can then re-examine the source document to determine whether stated_total or line_items is wrong. Option B is wrong — schema validity doesn\'t imply semantic correctness. Option C silently picks an answer without checking which value is correct in the source. Option D retries the same context without feedback, which rarely fixes semantic errors.',
     refs: [
       { label: 'Validation and retry patterns', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
     ],
@@ -2210,7 +2210,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 3,
     explanation:
-      'Policy gaps — situations where policy is ambiguous or silent on the customer\'s specific request — are a canonical escalation trigger, distinct from technical complexity. The agent should not apply discounts it\'s not authorized for (A), nor deny valid requests it\'s not authorized to deny (B), nor autonomously interpret a silent policy (D). When policy is silent, a human must make the call. This is a reliability principle: agents should escalate uncertainty about authorization, not make autonomous decisions that extend their authority.',
+      'Policy gaps — situations where policy is ambiguous or silent on the customer\'s specific request — are a canonical escalation trigger, distinct from technical complexity. The agent should not apply discounts it\'s not authorized for (A), nor deny valid requests it\'s not authorized to deny (B), nor autonomously interpret a silent policy (C). When policy is silent, a human must make the call. This is a reliability principle: agents should escalate uncertainty about authorization, not make autonomous decisions that extend their authority.',
     refs: [
       { label: 'Escalation patterns', url: 'https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems/human-in-the-loop' },
     ],
@@ -2226,7 +2226,7 @@ export const QUESTIONS: Question[] = [
     ],
     correct: 0,
     explanation:
-      'Explicit customer requests for a human agent must be honored immediately, regardless of case complexity. The agent should not first attempt resolution — even on a simple case — when the customer has clearly stated their preference. Attempting to resolve first (A) ignores the customer\'s stated preference and damages trust. Saying a human isn\'t available (B) is deceptive if one is. Asking the customer to confirm (D) adds friction to an already expressed preference. The rule is: explicit human request = immediate escalation, no investigation first.',
+      'Explicit customer requests for a human agent must be honored immediately, regardless of case complexity. The agent should not first attempt resolution — even on a simple case — when the customer has clearly stated their preference. Attempting to resolve first (B) ignores the customer\'s stated preference and damages trust. Saying a human isn\'t available (C) is deceptive if one is. Asking the customer to confirm (D) adds friction to an already expressed preference. The rule is: explicit human request = immediate escalation, no investigation first.',
     refs: [
       { label: 'Escalation patterns', url: 'https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems/human-in-the-loop' },
     ],
@@ -2327,7 +2327,7 @@ export const QUESTIONS: Question[] = [
       'Resources are read-only versions of Tools with otherwise identical functionality',
     ],
     correct: 2,
-    explanation: 'MCP Resources and MCP Tools serve distinct purposes. A Resource is a content catalog entry — it tells the agent what data exists (e.g., a list of issue summaries, documentation pages, database schema) so the agent can choose what to request without making blind exploratory tool calls. A Tool is an operation: it takes parameters, executes logic, and returns results. By browsing Resources first, an agent avoids calling a tool with wrong parameters or fetching documents it does not need. Options A, C, and D conflate or misrepresent these distinct concepts.',
+    explanation: 'MCP Resources and MCP Tools serve distinct purposes. A Resource is a content catalog entry — it tells the agent what data exists (e.g., a list of issue summaries, documentation pages, database schema) so the agent can choose what to request without making blind exploratory tool calls. A Tool is an operation: it takes parameters, executes logic, and returns results. By browsing Resources first, an agent avoids calling a tool with wrong parameters or fetching documents it does not need. Options A, B, and D conflate or misrepresent these distinct concepts.',
     refs: [
       { label: 'MCP — Resources', url: 'https://docs.anthropic.com/en/docs/build-with-claude/mcp' },
       { label: 'MCP concepts overview', url: 'https://modelcontextprotocol.io/docs/concepts/resources' },
@@ -2343,7 +2343,7 @@ export const QUESTIONS: Question[] = [
       'Use the existing community MCP server; reserve custom builds for unique needs',
     ],
     correct: 3,
-    explanation: 'For standard integrations like Jira, GitHub, or Slack, the MCP ecosystem has community servers that are already built, tested, and maintained. Using an existing community server eliminates engineering overhead and gets the integration working immediately. Custom MCP servers should be reserved for workflows that are genuinely team-specific — internal databases, proprietary APIs, or unusual tool compositions that have no existing solution. A generic `fetch_url` tool (C) bypasses the structured, purpose-built capabilities of an MCP server. Embedding credentials in the system prompt (D) is a security anti-pattern.',
+    explanation: 'For standard integrations like Jira, GitHub, or Slack, the MCP ecosystem has community servers that are already built, tested, and maintained. Using an existing community server eliminates engineering overhead and gets the integration working immediately. Custom MCP servers should be reserved for workflows that are genuinely team-specific — internal databases, proprietary APIs, or unusual tool compositions that have no existing solution. A generic `fetch_url` tool (B) bypasses the structured, purpose-built capabilities of an MCP server. Embedding credentials in the system prompt (C) is a security anti-pattern.',
     refs: [
       { label: 'MCP server ecosystem', url: 'https://docs.anthropic.com/en/docs/build-with-claude/mcp' },
       { label: 'Claude Code MCP configuration', url: 'https://docs.anthropic.com/en/docs/claude-code/mcp' },
@@ -2359,7 +2359,7 @@ export const QUESTIONS: Question[] = [
       'Add a system prompt instruction: "always use semantic_search_codebase instead"',
     ],
     correct: 0,
-    explanation: 'Claude selects tools based on their descriptions. If `semantic_search_codebase` has a generic description like "search the codebase", Claude has no basis for preferring it over Grep, which it already understands well. The fix is to write a description that explains the tool\'s unique capabilities: "Use this tool for conceptual or semantic queries where you need to find code related to a concept, pattern, or intent — not just a literal string. More accurate than Grep for queries like \'authentication middleware\' or \'payment processing logic\'." Latency (A) is not the cause here. Claude does not unconditionally prefer built-in tools (B). A system prompt instruction (D) is fragile compared to a well-written description.',
+    explanation: 'Claude selects tools based on their descriptions. If `semantic_search_codebase` has a generic description like "search the codebase", Claude has no basis for preferring it over Grep, which it already understands well. The fix is to write a description that explains the tool\'s unique capabilities: "Use this tool for conceptual or semantic queries where you need to find code related to a concept, pattern, or intent — not just a literal string. More accurate than Grep for queries like \'authentication middleware\' or \'payment processing logic\'." Latency (B) is not the cause here. Claude does not unconditionally prefer built-in tools (C). A system prompt instruction (D) is fragile compared to a well-written description.',
     refs: [
       { label: 'Tool descriptions and selection', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use/tool-use-best-practices' },
     ],
@@ -2424,7 +2424,7 @@ export const QUESTIONS: Question[] = [
       'Write tests first, then iterate by sharing actual test failure output with Claude',
     ],
     correct: 3,
-    explanation: 'Test-driven iteration is the most reliable convergence strategy for complex implementations. Writing tests first gives Claude an objective, executable specification — instead of prose descriptions that can be ambiguous, the failing test output (exact assertion, expected vs. actual values, stack trace) provides precise, machine-generated feedback. Claude can reason about the specific failure and make targeted corrections. Repeated prose descriptions (A) remain ambiguous and lead to the same misinterpretations. Switching models mid-session (B) does not address the root cause. Plan mode (D) helps with design but does not replace test feedback for implementation correctness.',
+    explanation: 'Test-driven iteration is the most reliable convergence strategy for complex implementations. Writing tests first gives Claude an objective, executable specification — instead of prose descriptions that can be ambiguous, the failing test output (exact assertion, expected vs. actual values, stack trace) provides precise, machine-generated feedback. Claude can reason about the specific failure and make targeted corrections. Repeated prose descriptions (A) remain ambiguous and lead to the same misinterpretations. Switching models mid-session (B) does not address the root cause. Plan mode (C) helps with design but does not replace test feedback for implementation correctness.',
     refs: [
       { label: 'Claude Code iterative development', url: 'https://docs.anthropic.com/en/docs/claude-code/best-practices' },
     ],
@@ -2439,7 +2439,7 @@ export const QUESTIONS: Question[] = [
       'Use a coverage report to identify uncovered lines and paste those into the prompt',
     ],
     correct: 0,
-    explanation: 'When generating tests without access to existing test files, Claude defaults to testing the most obvious behaviors — which are typically already covered. Providing the existing test file as context gives Claude visibility into what is already tested, allowing it to reason about gaps: uncovered edge cases, error paths, boundary conditions, and interaction scenarios. Option A\'s prose instruction helps but is less precise than actual test code. A fresh session (C) makes the duplication problem worse, not better. Pasting uncovered lines (D) provides implementation context but not test coverage context — Claude still does not know what was already tested.',
+    explanation: 'When generating tests without access to existing test files, Claude defaults to testing the most obvious behaviors — which are typically already covered. Providing the existing test file as context gives Claude visibility into what is already tested, allowing it to reason about gaps: uncovered edge cases, error paths, boundary conditions, and interaction scenarios. Option B\'s prose instruction helps but is less precise than actual test code. A fresh session (C) makes the duplication problem worse, not better. Pasting uncovered lines (D) provides implementation context but not test coverage context — Claude still does not know what was already tested.',
     refs: [
       { label: 'Claude Code context management', url: 'https://docs.anthropic.com/en/docs/claude-code/best-practices' },
     ],
@@ -2472,7 +2472,7 @@ export const QUESTIONS: Question[] = [
       'Use a category array so the model can select multiple values when one won\'t fit',
     ],
     correct: 2,
-    explanation: 'A free-text field (A) removes the guarantee of controlled vocabulary — the model will produce different strings for the same concept across runs. A pure enum without a catch-all (C) forces the model to pick the nearest wrong category rather than admitting the case does not fit, degrading accuracy. A multi-select array (D) changes the semantics of the field. The correct pattern is `enum: ["medical", "dental", "pharmacy", "other"]` paired with `category_detail: string | null` — populated only when `category === "other"`. This preserves controlled vocabulary for known types, enables downstream filtering and aggregation, and gives a structured escape hatch for novel cases that surfaces them for human review without hallucinating a false category.',
+    explanation: 'A free-text field (A) removes the guarantee of controlled vocabulary — the model will produce different strings for the same concept across runs. A pure enum without a catch-all (B) forces the model to pick the nearest wrong category rather than admitting the case does not fit, degrading accuracy. A multi-select array (D) changes the semantics of the field. The correct pattern is `enum: ["medical", "dental", "pharmacy", "other"]` paired with `category_detail: string | null` — populated only when `category === "other"`. This preserves controlled vocabulary for known types, enables downstream filtering and aggregation, and gives a structured escape hatch for novel cases that surfaces them for human review without hallucinating a false category.',
     refs: [
       { label: 'Structured output schema design', url: 'https://docs.anthropic.com/en/docs/build-with-claude/structured-outputs' },
     ],
@@ -2536,7 +2536,7 @@ export const QUESTIONS: Question[] = [
       'Ask the customer for an additional identifier like email or order number',
     ],
     correct: 3,
-    explanation: 'When a lookup returns multiple matches, heuristic selection (most recent, first result) risks performing actions on the wrong customer account — applying a refund, updating contact info, or canceling an order for the wrong person. The correct pattern is to ask the customer for a disambiguating identifier that is unique to their account: email, order number, or a card\'s last 4 digits. This is a deterministic resolution that avoids both heuristic errors and the impracticality of processing all matching accounts. Processing all three accounts (D) would be incorrect and potentially harmful.',
+    explanation: 'When a lookup returns multiple matches, heuristic selection (most recent, first result) risks performing actions on the wrong customer account — applying a refund, updating contact info, or canceling an order for the wrong person. The correct pattern is to ask the customer for a disambiguating identifier that is unique to their account: email, order number, or a card\'s last 4 digits. This is a deterministic resolution that avoids both heuristic errors and the impracticality of processing all matching accounts. Processing all three accounts (C) would be incorrect and potentially harmful.',
     refs: [
       { label: 'Agentic systems — human in the loop', url: 'https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems/human-in-the-loop' },
     ],
@@ -2551,7 +2551,7 @@ export const QUESTIONS: Question[] = [
       'Ask the customer to rate their frustration level on a scale of 1-10 first',
     ],
     correct: 0,
-    explanation: 'Frustration alone is not an escalation trigger. The escalation rule is: explicit request for a human = immediate escalation; frustration without an explicit request = acknowledge and attempt resolution. In this case, the agent should validate the customer\'s experience ("I understand how frustrating a three-week wait is") and then address the underlying issue — verifying the refund status and initiating resolution if possible. Immediate escalation on frustration alone (A) ignores cases the agent can and should handle. Deflecting to a phone line (C) abandons the customer. Asking them to rate frustration (D) adds friction without value.',
+    explanation: 'Frustration alone is not an escalation trigger. The escalation rule is: explicit request for a human = immediate escalation; frustration without an explicit request = acknowledge and attempt resolution. In this case, the agent should validate the customer\'s experience ("I understand how frustrating a three-week wait is") and then address the underlying issue — verifying the refund status and initiating resolution if possible. Immediate escalation on frustration alone (B) ignores cases the agent can and should handle. Deflecting to a phone line (C) abandons the customer. Asking them to rate frustration (D) adds friction without value.',
     refs: [
       { label: 'Escalation and handoff patterns', url: 'https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems/human-in-the-loop' },
     ],
@@ -2674,11 +2674,11 @@ export const QUESTIONS: Question[] = [
       'Keep all content in CLAUDE.md but use @import syntax to organize it into separately maintained files by category',
     ],
     correct: 1,
-    explanation: 'CLAUDE.md content is loaded for every conversation, making it the right home for standards that should always apply (coding conventions, testing rules). Skills are invoked on-demand when Claude detects relevant trigger keywords or the developer uses a slash command, making them ideal for task-specific workflows like PR reviews, deployments, and migrations. This matches loading behavior to usage frequency. Glob rules (A) are path-based — they activate for files matching a pattern, not for tasks like "I\'m doing a deployment." Moving everything to Skills (C) would cause coding standards to be absent from regular coding sessions. The `@import` syntax (D) does not exist in CLAUDE.md — there is no such feature.',
+    explanation: 'CLAUDE.md content is loaded for every conversation, making it the right home for standards that should always apply (coding conventions, testing rules). Skills are invoked on-demand when Claude detects relevant trigger keywords or the developer uses a slash command, making them ideal for task-specific workflows like PR reviews, deployments, and migrations. This matches loading behavior to usage frequency. Glob rules (A) are path-based — they activate for files matching a pattern, not for tasks like "I\'m doing a deployment." Moving everything to Skills (C) would cause coding standards to be absent from regular coding sessions. `@import` (D) is a real CLAUDE.md feature, but imported files load into context together with the CLAUDE.md that imports them — it organizes the file without making any guidance load on demand.',
     wrongExplanations: [
       'Glob patterns in .claude/rules/ activate based on the file path being edited — they are ideal for "apply this when editing test files" but cannot express "apply this when the developer is performing a deployment." Task-based activation requires Skills.',
       'Moving all guidance to Skills means coding standards and testing conventions would only be active when a developer explicitly invokes the relevant skill. During normal coding, Claude would have no standards to follow — the opposite of what is needed.',
-      'CLAUDE.md does not support an @import syntax. There is no mechanism to compose CLAUDE.md from separate files via imports.',
+      'CLAUDE.md does support @path/to/file imports, but they only help organize a long file — they do not reduce its context cost. Imported files are expanded and loaded alongside the CLAUDE.md that references them, so PR review, deployment, and migration guidance would still be in context for every session.',
     ],
     refs: [
       { label: 'Claude Code memory — CLAUDE.md', url: 'https://docs.anthropic.com/en/docs/claude-code/memory' },
@@ -2687,7 +2687,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 164, domain: 3, tier: 'basic',
-    text: 'Your team uses a /commit skill stored in .claude/skills/commit/SKILL.md. One developer wants to customize it for their personal workflow (different commit message format, additional checks) without affecting teammates. What should you recommend?',
+    text: 'Your team uses a /commit skill stored in .claude/skills/commit/SKILL.md. One developer wants a customized version for their personal side work (different commit message format, additional checks), but still needs to run the team\'s /commit on shared branches. Teammates must not be affected. What should you recommend?',
     options: [
       'Set override: true in the personal skill\'s frontmatter for precedence',
       'Create a personal version in ~/.claude/skills/ with a different name like /my-commit',
@@ -2695,9 +2695,9 @@ export const QUESTIONS: Question[] = [
       'Add username-based conditional logic to the project skill\'s frontmatter config',
     ],
     correct: 1,
-    explanation: 'Project-scoped skills (in .claude/skills/) take precedence over user-scoped skills (~/.claude/skills/) when both have the same name. To make a personal skill accessible alongside the project skill, the developer must use a different name — such as /my-commit — in their personal ~/.claude/skills/ directory. Using the same /commit name in user scope (C) would be silently overridden by the project skill. The override: true key (A) and username-based conditionals (D) are not valid SKILL.md frontmatter options.',
+    explanation: 'When skills share a name, personal skills (~/.claude/skills/) take precedence over project skills (.claude/skills/). A personal skill with a different name — such as /my-commit — sits alongside the team\'s /commit, so the developer can use either one, and because it lives in their home directory it never reaches teammates. Using the same /commit name in user scope (C) would shadow the team\'s skill for that developer, leaving them no way to run the shared version. The override: true key (A) and username-based conditionals (D) are not valid SKILL.md frontmatter options.',
     refs: [
-      { label: 'Claude Code slash commands and skills', url: 'https://docs.anthropic.com/en/docs/claude-code/slash-commands' },
+      { label: 'Claude Code skills — resolve skills that share a name', url: 'https://code.claude.com/docs/en/skills' },
     ],
   },
   {
